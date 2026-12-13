@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!requirements-api.txt
+!api_main.py
+!fraude.py
+!models/
+!models/model.pkl

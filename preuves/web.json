@@ -1,0 +1,43 @@
+{
+  "api": {
+    "fraude": true,
+    "probabilite": 0.8899,
+    "version_modele": "1.0.0",
+    "id_requete": "c83d04eb"
+  },
+  "statuts_http": {
+    "absente": 401,
+    "montant_invalide": 422
+  },
+  "cors": {
+    "http://127.0.0.1:8081": 200,
+    "http://localhost:8082": 200,
+    "http://127.0.0.1:9999": 400
+  },
+  "flask": {
+    "v1": {
+      "reference": 0.8899,
+      "montant_negatif_refuse": false
+    },
+    "v2": {
+      "reference": 0.8899,
+      "montant_negatif_refuse": true
+    }
+  },
+  "django": [
+    {
+      "id_requete": "9a150065",
+      "probabilite": 0.8899
+    },
+    {
+      "id_requete": "238665a5",
+      "probabilite": 0.0
+    },
+    {
+      "id_requete": "7107ba2c",
+      "probabilite": 1.0
+    }
+  ],
+  "historique_apres_echecs": "inchangé",
+  "admin_protege": true
+}

@@ -1,0 +1,14 @@
+.env
+.env.local
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+db.sqlite3
+model.pkl
+.expo/
+node_modules/
+dist/
+*.log
+*.pem
+*.key

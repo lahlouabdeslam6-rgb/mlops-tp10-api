@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TP10 | Django</title>
+<link rel="stylesheet" href="{% static 'fraude.css' %}">
+<main>
+<header><p>TP10 · Django · API et historique</p><h1>Vérification d’une transaction</h1></header>
+<section>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}<div><label for="{{ field.id_for_label }}">{{ field.label }}{{ field }}</label>{{ field.errors }}</div>{% endfor %}
+    <button type="submit">Vérifier</button>
+  </form>
+  {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+  {% if result %}<div class="result" role="status"><strong>{{ result.fraude|yesno:"Fraude probable,Transaction normale" }}</strong><p>Probabilité {{ result.probabilite|floatformat:4 }}</p><p class="meta">Modèle {{ result.version_modele }} · Référence {{ result.id_requete }}</p></div>{% endif %}
+  <p class="footer"><a href="{% url 'admin:index' %}">Administration de l’historique</a></p>
+</section>
+</main>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TP10 | Flask</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='fraude.css') }}">
+<main>
+<header><p>TP10 · Flask {{ version }} · Modèle local</p><h1>Vérification d’une transaction</h1></header>
+<section>
+  <form method="post">
+    <label>Montant (MAD)<input name="montant" inputmode="decimal" value="{{ values.montant }}" required></label>
+    <label>Ancienneté (mois)<input name="anciennete" inputmode="numeric" value="{{ values.anciennete }}" required></label>
+    <label>Opérations en 24 h<input name="freq_24h" inputmode="numeric" value="{{ values.freq_24h }}" required></label>
+    <label>Créneau<select name="nuit"><option value="0" {% if values.nuit|string == '0' %}selected{% endif %}>Jour</option><option value="1" {% if values.nuit|string == '1' %}selected{% endif %}>Nuit</option></select></label>
+    <button type="submit">Vérifier</button>
+  </form>
+  {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+  {% if result %}<div class="result" role="status"><strong>{{ 'Fraude probable' if result.fraude else 'Transaction normale' }}</strong><p>Probabilité <span>{{ '%.4f'|format(result.probabilite) }}</span></p></div>{% endif %}
+</section>
+</main>
+</html>
